@@ -8,6 +8,7 @@ NAME=farside
 FULLNAME="Gagarin" # It's the name of a crater on the far side, also the first man in space
 MOONBASE=default
 UPDATE=false
+BRANCH=farside
 
 while true
 do
@@ -38,6 +39,13 @@ do
             -u|--update)
                 shift
                 UPDATE=true
+                continue
+            ;;
+
+            -b|--branch)
+                shift
+                BRANCH="$1"
+                shift
                 continue
             ;;
 
@@ -86,7 +94,7 @@ git clone git@gitlab.lart.ca:dagbrown/lunar-iso.git
 
 cd lunar-iso
 
-git checkout farside
+git checkout ${BRANCH:-farside}
 
 corecount=$(grep processor /proc/cpuinfo | wc -l)
 makecount=$[corecount*2]
