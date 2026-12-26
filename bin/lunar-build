@@ -115,7 +115,14 @@ ISO_LUNAR_MODULE = lunar
 ISO_MAKES = ${makecount}
 
 ISO_GCCARCH = $(arch)
+
+ISO_MERGED_USR = yes # why on earth is this a parameter?
 EOT
+
+if [[ "${MOONBASE:-default}" != default ]]
+then
+    echo "MOONBASE_URL = $MOONBASE" >> conf/config
+fi
 
 sudo make
 
