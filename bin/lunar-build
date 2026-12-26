@@ -80,6 +80,8 @@ then
     fi
 fi
 
+MOONBASE_URL=$(lsh echo '$MOONBASE_URL')
+
 [[ -d lunar-iso ]] && sudo rm -rf lunar-iso
 
 git clone https://github.com/lunar-linux/lunar-iso.git &&
@@ -117,12 +119,9 @@ ISO_MAKES = ${makecount}
 ISO_GCCARCH = $(arch)
 
 ISO_MERGED_USR = yes # why on earth is this a parameter?
-EOT
 
-if [[ "${MOONBASE:-default}" != default ]]
-then
-    echo "MOONBASE_URL = $MOONBASE" >> conf/config
-fi
+MOONBASE_URL = $MOONBASE_URL
+EOT
 
 sudo make
 
